@@ -12,6 +12,7 @@ const NAV = [
   { href: "/entrepreneurship", label: "Entrepreneurship" },
   { href: "/newanext", label: "NewaNext" },
   { href: "/blog", label: "Blog" },
+  { href: "/presentations", label: "Resources" },
   { href: "/contact", label: "Contact" },
 ];
 

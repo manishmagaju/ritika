@@ -19,12 +19,11 @@ export default function PowerPointViewer() {
         </p>
 
         <h1 className="text-3xl font-bold md:text-4xl">
-          Cause & Consequences
+            Beyond the Classroom
         </h1>
 
         <p className="mx-auto max-w-2xl text-gray-600">
-          Explore the presentation and understand how our
-          actions create consequences in everyday life.
+          Explore the presentation and understand the knowledge and insights shared in the "Beyond the Classroom" PowerPoint presentation. You can view it directly below or download it for offline access.
         </p>
       </div>
 
