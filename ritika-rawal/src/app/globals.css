@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper font-sans text-navy antialiased; }
+  h1, h2, h3, h4 { @apply font-heading tracking-tight text-navy; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-royal; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors; }
+  .btn-primary { @apply btn bg-navy text-white hover:bg-royal; }
+  .btn-ghost { @apply btn border border-navy/20 text-navy hover:border-navy hover:bg-white; }
+  .field { @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-muted focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/20; }
+  .label { @apply mb-1.5 block text-sm font-medium text-navy; }
+  .prose-lite p { @apply mb-5 leading-relaxed text-slate-700; }
+  .prose-lite h2 { @apply mb-3 mt-9 text-2xl font-semibold; }
+  .prose-lite h3 { @apply mb-2 mt-7 text-xl font-semibold; }
+  .prose-lite ul { @apply mb-5 list-disc pl-6 text-slate-700; }
+}

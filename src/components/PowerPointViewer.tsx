@@ -3,7 +3,7 @@
 
 export default function PowerPointViewer() {
   const fileUrl =
-    "https://ritika-alpha.vercel.app/presentations/Beyond_the_Classroom.pptx";
+    "https://ritikarawal.com.np/presentations/Beyond_the_Classroom.pptx";
 
   const viewerUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(
     fileUrl
