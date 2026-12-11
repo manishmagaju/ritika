@@ -20,13 +20,19 @@ export default function Hero({ p }: { p: ProfileData }) {
 
       {/* Left Content */}
       <div>
-        <p className="mb-6 font-heading text-base font-medium text-muted">
-          {p.name}
+        <p className="mb-3 font-heading text-base font-medium text-muted">
+          Official Personal Portfolio
         </p>
 
-        <h1 className="space-y-2 text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-[3.6rem]">
+        {/* Primary SEO Heading */}
+        <h1 className="mb-6 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+          {p.name}
+        </h1>
+
+        {/* Animated Taglines */}
+        <div className="space-y-2 text-3xl font-semibold leading-[1.15] sm:text-4xl lg:text-[3.2rem]">
           {LINES.map((l, i) => (
-            <motion.span
+            <motion.div
               key={l.text}
               className="flex items-center gap-4"
               initial={reduce ? false : { opacity: 0, x: -24 }}
@@ -38,19 +44,20 @@ export default function Hero({ p }: { p: ProfileData }) {
               }}
             >
               <span
-                aria-hidden
+                aria-hidden="true"
                 className={`h-10 w-1.5 shrink-0 rounded-full sm:h-12 ${l.bar}`}
               />
-              {l.text}
-            </motion.span>
+              <span>{l.text}</span>
+            </motion.div>
           ))}
-        </h1>
+        </div>
 
+        {/* Introduction */}
         <p className="mt-8 max-w-xl font-serif text-xl leading-relaxed text-slate-700">
           {p.intro}
         </p>
 
-        {/* Buttons */}
+        {/* Navigation Buttons */}
         <div className="mt-9 flex flex-wrap gap-3">
           <Link href="/about" className="btn-primary">
             Explore my journey
@@ -61,22 +68,23 @@ export default function Hero({ p }: { p: ProfileData }) {
           </Link>
         </div>
 
-        {/* Roles */}
+        {/* Professional Roles */}
         <ul className="mt-9 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-          {p.roles.map((r) => (
-            <li key={r}>{r}</li>
+          {p.roles.map((role) => (
+            <li key={role}>{role}</li>
           ))}
         </ul>
       </div>
 
-      {/* Right Side - Ritika's Profile Image */}
+      {/* Profile Image */}
       <div className="mx-auto w-full max-w-sm">
         <Image
           src="/images/ritika-profile.jpg"
-          alt={`Portrait of ${p.name}`}
+          alt={`${p.name} – professional portrait and personal portfolio`}
           width={640}
           height={800}
           priority
+          sizes="(max-width: 768px) 100vw, 384px"
           className="aspect-[4/5] w-full rounded-2xl object-cover"
         />
       </div>
