@@ -14,7 +14,6 @@ import { siteUrl } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-
   const url = siteUrl();
 
   return {
@@ -83,12 +82,19 @@ export default async function RootLayout({
 }) {
   const p = await getProfile();
 
-  const ld = {
+  // Person Schema
+  const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: p.name,
+    "@id": `${siteUrl()}/#person`,
+
+    name: p.name || "Ritika Rawal",
     url: siteUrl(),
+
     jobTitle: "English Language Educator",
+
+    description:
+      "Ritika Rawal is an English educator, entrepreneur, IELTS mentor and co-founder of NewaNext.",
 
     worksFor: [
       {
@@ -98,7 +104,7 @@ export default async function RootLayout({
       {
         "@type": "Organization",
         name: "NewaNext",
-        url: "https://newanext.com.np",
+        url: "https://newanext.com.np/",
       },
     ],
 
@@ -108,7 +114,9 @@ export default async function RootLayout({
       addressCountry: "NP",
     },
 
-    sameAs: p.socials.map((x) => x.url),
+    sameAs: (p.socials ?? [])
+      .map((x) => x.url)
+      .filter(Boolean),
   };
 
   return (
@@ -127,10 +135,11 @@ export default async function RootLayout({
 
         <Footer />
 
+        {/* Person Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(ld).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
           }}
         />
       </body>
