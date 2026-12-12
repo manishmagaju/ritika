@@ -9,7 +9,7 @@ import Timeline from "@/components/Timeline";
 import { getProfile } from "@/lib/content";
 import { connectDB, dbConfigured } from "@/lib/db";
 import { BlogPost, Testimonial } from "@/models";
-import { fmtDate, plain } from "@/lib/utils";
+import { fmtDate, plain, siteUrl } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -94,36 +94,34 @@ export default async function Home() {
   const p = await getProfile();
   const { posts, quotes } = await load();
 
-  // Person structured data
-  // Add only verified personal details here.
-  const personSchema = {
+  // ProfilePage Schema
+  const profilePageSchema = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Ritika Rawal",
-    url: "https://ritikarawal.com.np/",
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": "https://ritikarawal.com.np/",
-    },
+    "@type": "ProfilePage",
+    "@id": `${siteUrl()}/#profilepage`,
+
+    url: siteUrl(),
+
+    name: "Ritika Rawal | English Educator & Entrepreneur",
+
     description:
-      "Official personal portfolio of Ritika Rawal, featuring her professional journey, education, skills and projects.",
-    knowsAbout: [
-      "English Language Education",
-      "IELTS Preparation",
-      "Personal Mentorship",
-      "Entrepreneurship",
-      "Technology and Innovation",
-    ],
-    sameAs: [],
+      "Official profile of Ritika Rawal, English educator, entrepreneur, IELTS mentor and co-founder of NewaNext.",
+
+    mainEntity: {
+      "@id": `${siteUrl()}/#person`,
+    },
   };
 
   return (
     <>
-      {/* Structured data for search engines */}
+      {/* ProfilePage Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(profilePageSchema).replace(
+            /</g,
+            "\\u003c"
+          ),
         }}
       />
 
